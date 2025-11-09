@@ -1,0 +1,118 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(45deg, #1a1a1a, #2c3e50);
+}
+
+.calculator {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    width: 340px;
+}
+
+.calculator-display {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    text-align: right;
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.previous-operand {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 1.2rem;
+    min-height: 24px;
+}
+
+.current-operand {
+    color: white;
+    font-size: 2.5rem;
+    font-weight: 300;
+    word-break: break-all;
+}
+
+.calculator-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+button {
+    border: none;
+    padding: 20px;
+    font-size: 1.4rem;
+    border-radius: 10px;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+.operator {
+    background: rgba(255, 166, 0, 0.2);
+    color: orange;
+}
+
+.operator:hover {
+    background: rgba(255, 166, 0, 0.3);
+}
+
+button[data-action="equals"] {
+    background: rgba(0, 255, 128, 0.2);
+    color: rgb(0, 255, 128);
+}
+
+button[data-action="equals"]:hover {
+    background: rgba(0, 255, 128, 0.3);
+}
+
+button[data-action="clear"],
+button[data-action="delete"] {
+    background: rgba(255, 99, 71, 0.2);
+    color: tomato;
+}
+
+button[data-action="clear"]:hover,
+button[data-action="delete"]:hover {
+    background: rgba(255, 99, 71, 0.3);
+}
+
+.span-2 {
+    grid-column: span 2;
+}
+
+/* Animation for button press */
+@keyframes press {
+    0% { transform: scale(1); }
+    50% { transform: scale(0.95); }
+    100% { transform: scale(1); }
+}
+
+button:active {
+    animation: press 0.2s ease-in-out;
+}
